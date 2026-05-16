@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Attendance</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='student_attendance.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Heading -->
+        <h2>Attendance Records for {{ student['name'] }}</h2>
+
+        <!-- Date Filter Form -->
+        <form method="POST" action="{{ url_for('student_attendance') }}">
+            <label for="date">Search by Date:</label>
+            <input type="date" name="date" id="date" value="{{ request.form.get('date', '') }}">
+            <button type="submit">Search</button>
+            <a href="{{ url_for('student_attendance') }}">
+                <button type="button">Clear</button>
+            </a>
+        </form>
+
+        <br>
+
+        <!-- Attendance Table -->
+        {% if attendance_records %}
+        <table>
+            <tr>
+                <th>Date</th>
+                <th>Time</th>
+            </tr>
+            {% for record in attendance_records %}
+            <tr>
+                <td>{{ record['date'] }}</td>
+                <td>{{ record['time'] }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% else %}
+        <p>No attendance found for the selected date.</p>
+        {% endif %}
+
+        <!-- Logout Button -->
+        <a href="{{ url_for('logout') }}">
+            <button>Logout</button>
+        </a>
+
+    </div>
+
+</body>
+
+</html>

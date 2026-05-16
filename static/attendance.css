@@ -1,0 +1,114 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+/* Body Styling */
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: url('registerbg.jpg') no-repeat center center/cover;
+    color: white;
+    padding: 20px;
+}
+
+/* Container Box */
+.container {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    padding: 30px 40px;
+    border-radius: 16px;
+    border: 2px solid #00ffff;
+    box-shadow: 0 0 20px #00ffff, 0 0 40px #00ffff inset;
+    animation: glowBorder 2s ease-in-out infinite alternate;
+    text-align: center;
+    width: 90%;
+    max-width: 700px;
+}
+
+/* Glowing Animation */
+@keyframes glowBorder {
+    from {
+        box-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff inset;
+    }
+    to {
+        box-shadow: 0 0 20px #00ffff, 0 0 40px #00ffff inset;
+    }
+}
+
+/* Heading */
+h1 {
+    margin-bottom: 20px;
+    color: #00ffff;
+    text-shadow: 0 0 10px #00ffff;
+}
+
+/* Form Styling */
+form {
+    margin-bottom: 20px;
+}
+
+label {
+    font-size: 16px;
+}
+
+input[type="date"] {
+    padding: 8px 10px;
+    margin: 10px 0;
+    border: 2px solid #00ffff;
+    background: black;
+    color: white;
+    border-radius: 6px;
+    outline: none;
+    transition: 0.3s;
+}
+
+input[type="date"]:focus {
+    box-shadow: 0 0 10px #00ffff;
+}
+
+/* Table Styling */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+th, td {
+    padding: 10px;
+    border: 1px solid #00ffff;
+}
+
+/* Button Styling */
+button {
+    padding: 10px 20px;
+    margin-top: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    border: 2px solid #00ffff;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #00ffff;
+    color: black;
+    box-shadow: 0 0 15px #00ffff, 0 0 30px #00ffff inset;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .container {
+        padding: 20px;
+    }
+
+    table, th, td {
+        font-size: 12px;
+    }
+}

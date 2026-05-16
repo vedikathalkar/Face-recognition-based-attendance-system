@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registered Students</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='students.css') }}">
+</head>
+
+<body>
+    <h2>Registered Students</h2>
+
+    {% if session.get('role') == 'faculty' %}
+    <table border="1">
+        <tr>
+            <th>Roll Number</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Branch</th>
+            <th>Semester</th>
+            <th>Photo</th>
+            <th>Action</th>
+        </tr>
+        {% for student in students %}
+        <tr>
+            <td>{{ student['roll_number'] }}</td>
+            <td>{{ student['name'] }}</td>
+            <td>{{ student['email'] }}</td>
+            <td>{{ student['branch'] }}</td>
+            <td>{{ student['semester'] }}</td>
+            <td>
+                <img src="{{ url_for('static', filename='known_faces/' + student['image_path'].split('/')[-1]) }}" width="100">
+            </td>
+            <td>
+                <form action="/delete_student/{{ student['roll_number'] }}" method="POST" onsubmit="return confirm('Are you sure?');">
+                    <button type="submit">Delete</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+    <p>Unauthorized access! You are not allowed to view this page.</p>
+    {% endif %}
+
+    <br>
+    <a href="/">Back to Home</a>
+</body>
+
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='login1.css') }}">
+
+</head>
+
+<body>
+
+    <div class="container">
+        <h1 class="login-heading">Login</h1>
+
+        {% with messages = get_flashed_messages(with_categories=true) %} {% if messages %} {% for category, message in messages %}
+        <div class="flash-message {{ category }}">
+            {{ message }}
+        </div>
+        {% endfor %} {% endif %} {% endwith %}
+
+        <form method="POST" action="{{ url_for('login') }}">
+            <div class="input-box">
+                <select name="role" required>
+                <option value="" disabled selected>Select Role</option>
+                <option value="student">Student</option>
+                <option value="faculty">Faculty</option>
+            </select>
+            </div>
+
+            <!-- Scrolling Text Above Username Field -->
+            <div class="scroll-text">
+                <marquee behavior="scroll" direction="left">
+                    Roll Number (for students) / Faculty Email ID
+                </marquee>
+            </div>
+
+            <div class="input-box">
+                <input type="text" name="username" required placeholder="Enter your Username">
+            </div>
+
+            <div class="input-box">
+                <input type="password" name="password" required placeholder="Enter your Password">
+            </div>
+
+            <button type="submit" class="btn">Login</button>
+        </form>
+    </div>
+
+</body>
+
+</html>

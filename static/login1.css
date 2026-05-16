@@ -1,0 +1,145 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body Styling */
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+  
+    font-family: Arial, sans-serif;
+    color: white;
+    background-image: url('registerbg.jpg');
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    text-align: center;
+    padding: 20px;
+    animation: backgroundMove 20s linear infinite;
+}
+
+/* Login Heading */
+h2, .login-heading {
+    margin-bottom: 20px;
+    color: #00ffff;
+    text-shadow: 0 0 10px #00ffff;
+}
+
+/* Form Styling with Glassmorphism + Glow Border */
+form {
+    padding: 30px;
+    width: 320px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 2px solid #00ffff;
+    box-shadow: 0 0 20px #00ffff, 0 0 40px #00ffff inset;
+    animation: glowBorder 2s ease-in-out infinite alternate;
+}
+
+/* Glowing Animation */
+@keyframes glowBorder {
+    from {
+        box-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff, 0 0 30px #00ffff inset;
+    }
+    to {
+        box-shadow: 0 0 20px #00ffff, 0 0 40px #00ffff, 0 0 60px #00ffff inset;
+    }
+}
+
+/* Input & Select Styling */
+form input,
+form select {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 2px solid #00ffff;
+    border-radius: 8px;
+    background: black;
+    color: white;
+    outline: none;
+    transition: 0.3s;
+    position: relative;
+}
+
+/* Focus Effect */
+form input:focus,
+form select:focus {
+    border-color: #00ffff;
+    box-shadow: 0 0 10px #00ffff;
+}
+
+.scroll-text {
+    width: 100%;
+    margin-bottom: 5px;
+}
+
+
+.scroll-placeholder input {
+    width: 100%;
+    padding: 10px;
+    font-size: 16px;
+    color: white;
+    background: black;
+    border: 2px solid #00ffff;
+    border-radius: 8px;
+    position: relative;
+}
+
+.placeholder-text {
+    position: absolute;
+    top: 50%;
+    left: 10px;
+    transform: translateY(-50%);
+    white-space: nowrap;
+    color: rgba(255, 255, 255, 0.5);
+    pointer-events: none;
+    width: 85%;
+    overflow: hidden;
+}
+
+.scroll-placeholder input:focus + .placeholder-text,
+.scroll-placeholder input:not(:placeholder-shown) + .placeholder-text {
+    display: none;
+}
+
+/* Button Styling */
+form button {
+    padding: 10px 20px;
+    margin-top: 10px;
+    border: 2px solid #00ffff;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.05);
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* Button Hover Effect */
+form button:hover {
+    background-color: #00ffff;
+    color: black;
+    box-shadow: 0 0 15px #00ffff, 0 0 30px #00ffff inset;
+}
+
+/* Container to Center the Login Box */
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    flex-direction: column;
+}
+
+/* Optional: Add some spacing for form elements */
+.input-box {
+    margin: 10px 0;
+}

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Student</title>
+    <!-- Use url_for to dynamically load static CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='registerss.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>Register Student</h2>
+
+        <!-- Flash messages from Flask -->
+        {% with messages = get_flashed_messages(with_categories=true) %} {% if messages %} {% for category, message in messages %}
+        <p class="{{ category }}">{{ message }}</p>
+        {% endfor %} {% endif %} {% endwith %}
+
+        <!-- Form to register a student -->
+        <form action="{{ url_for('register') }}" method="POST" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Student Name" required>
+            <input type="text" name="roll_number" placeholder="Roll Number" pattern="\d{5,10}" title="Roll Number should be 5-10 digits" required>
+            <input type="email" name="email" placeholder="Email (name.surname@...)" required>
+            <input type="text" name="branch" placeholder="Branch" required>
+            <input type="number" name="semester" placeholder="Semester (1-8)" min="1" max="8" required>
+            <input type="password" name="password" placeholder="Enter Password" minlength="6" required>
+            <input type="file" name="image" accept="image/*" required>
+            <button type="submit">Register</button>
+        </form>
+
+        <!-- Link back to the dashboard -->
+        <a class="back-btn" href="{{ url_for('index') }}">Back to Dashboard</a>
+    </div>
+
+</body>
+
+</html>

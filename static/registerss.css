@@ -1,0 +1,92 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    background: url('registerbg.jpg') no-repeat center center fixed;
+    background-size: cover;
+    animation: moveBg 30s linear infinite alternate;
+    color: white;
+}
+
+@keyframes moveBg {
+    0% {
+        background-position: center;
+    }
+    100% {
+        background-position: center 20%;
+    }
+}
+
+.container {
+    max-width: 400px;
+    margin: 100px auto;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+    text-align: center;
+}
+
+h2 {
+    margin-bottom: 20px;
+    color: #00ffff;
+    text-shadow: 0 0 10px #00ffff;
+}
+
+form input, form button {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: none;
+    outline: none;
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.6);
+    color: white;
+    font-size: 14px;
+}
+
+form input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+form button {
+    background: rgba(0, 255, 255, 0.2);
+    border: 1px solid #00ffff;
+    cursor: pointer;
+    transition: 0.4s ease;
+}
+
+form button:hover {
+    background: #00ffff;
+    color: black;
+    box-shadow: 0 0 20px #00ffff, 0 0 40px #00ffff inset;
+    transform: scale(1.05);
+}
+
+p {
+    margin-bottom: 10px;
+}
+
+.back-btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 20px;
+    background: rgba(0, 255, 255, 0.2);
+    border: 1px solid #00ffff;
+    border-radius: 10px;
+    color: white;
+    text-decoration: none;
+    transition: 0.4s ease;
+}
+
+.back-btn:hover {
+    background: #00ffff;
+    color: black;
+    box-shadow: 0 0 20px #00ffff, 0 0 40px #00ffff inset;
+    transform: scale(1.1);
+}
